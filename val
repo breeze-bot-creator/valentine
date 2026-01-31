@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    width: 90%;
+    max-width: 350px;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    color: #e91e63;
+  }
+
+  button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  .yes {
+    background: #e91e63;
+    color: white;
+  }
+
+  .no {
+    background: #ddd;
+    position: absolute;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255,255,255,0.7);
+    animation: float 6s linear infinite;
+    font-size: 20px;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1 id="question">Hey ❤️<br>Will you be my Valentine?</h1>
+  <button class="yes" onclick="yesClicked()">Yes 💖</button>
+  <button class="no" id="noBtn">No 😢</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const questions = [
+    "Are you sure? 🥺",
+    "Think again 😭",
+    "What if I bring chocolate? 🍫",
+    "I’ll treat you nicely 🥹",
+    "You’re breaking my heart 💔",
+    "Okay okay… please? 😖"
+  ];
+  let i = 0;
+
+  noBtn.addEventListener("mouseover", moveButton);
+  noBtn.addEventListener("click", moveButton);
+
+  function moveButton() {
+    document.getElementById("question").innerText = questions[i];
+    i = (i + 1) % questions.length;
+
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  function yesClicked() {
+    document.body.innerHTML = `
+      <div class="card">
+        <h1>Yaaaay! 💕</h1>
+        <p>You just made my Valentine special 😍</p>
+        <p>❤️ Forever grateful ❤️</p>
+      </div>
+    `;
+  }
+
+  // Hearts animation
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+</script>
+
+</body>
+</html>
